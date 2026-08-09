@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IKIKEY29 - Digital Creator</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 20% 20%, #193b91 0%, transparent 30%),
+                radial-gradient(circle at 80% 30%, #7b1fa2 0%, transparent 30%),
+                radial-gradient(circle at 50% 90%, #071c5c 0%, #030414 70%);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px 20px;
+
+            overflow-x: hidden;
+            position: relative;
+        }
+
+
+        /* =========================================
+           BACKGROUND ANIMASI
+        ========================================= */
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            color: #ffffff;
+            font-size: 20px;
+
+            animation:
+                twinkle 2s infinite alternate,
+                floatStar 8s infinite linear;
+        }
+
+        .star:nth-child(1) {
+            left: 8%;
+            top: 15%;
+        }
+
+        .star:nth-child(2) {
+            left: 18%;
+            top: 70%;
+            animation-delay: 1s;
+        }
+
+        .star:nth-child(3) {
+            right: 12%;
+            top: 18%;
+            animation-delay: .5s;
+        }
+
+        .star:nth-child(4) {
+            right: 20%;
+            bottom: 15%;
+            animation-delay: 1.5s;
+        }
+
+        .star:nth-child(5) {
+            left: 50%;
+            top: 5%;
+            animation-delay: .8s;
+        }
+
+        .star:nth-child(6) {
+            right: 5%;
+            top: 55%;
+            animation-delay: 2s;
+        }
+
+
+        @keyframes twinkle {
+            from {
+                opacity: .25;
+                transform: scale(.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        @keyframes floatStar {
+
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+
+
+        /* =========================================
+           KARAKTER LUCU SAMPING
+        ========================================= */
+
+        .cute {
+            position: fixed;
+            z-index: 1;
+            font-size: 90px;
+
+            filter:
+                drop-shadow(0 0 15px rgba(0, 204, 255, .7));
+
+            animation: cuteFloat 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .cute-left {
+            left: 3%;
+            top: 28%;
+        }
+
+        .cute-right {
+            right: 3%;
+            top: 35%;
+            animation-delay: 1s;
+        }
+
+        .cute-bottom-left {
+            left: 7%;
+            bottom: 8%;
+            font-size: 70px;
+            animation-delay: 2s;
+        }
+
+        .cute-bottom-right {
+            right: 7%;
+            bottom: 8%;
+            font-size: 70px;
+            animation-delay: 1.5s;
+        }
+
+
+        @keyframes cuteFloat {
+
+            0%,100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(3deg);
+            }
+
+        }
+
+
+        /* =========================================
+           PROFIL CARD
+        ========================================= */
+
+        .profile {
+            position: relative;
+            z-index: 5;
+
+            width: 100%;
+            max-width: 430px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(9, 20, 55, .96),
+                    rgba(20, 8, 45, .96)
+                );
+
+            border-radius: 28px;
+
+            border: 2px solid transparent;
+
+            box-shadow:
+                0 0 20px #008cff,
+                0 0 50px rgba(168, 0, 255, .4),
+                inset 0 0 30px rgba(0, 150, 255, .08);
+
+            animation: cardGlow 4s ease-in-out infinite alternate;
+        }
+
+
+        @keyframes cardGlow {
+
+            from {
+                box-shadow:
+                    0 0 15px #008cff,
+                    0 0 30px rgba(168, 0, 255, .3);
+            }
+
+            to {
+                box-shadow:
+                    0 0 30px #00d9ff,
+                    0 0 70px rgba(168, 0, 255, .6);
+            }
+
+        }
+
+
+        /* =========================================
+           FOTO PROFIL
+        ========================================= */
+
+        .profile-img-box {
+            position: relative;
+
+            width: 125px;
+            height: 125px;
+
+            margin: auto;
+            margin-bottom: 18px;
+        }
+
+
+        .profile img {
+
+            width: 125px;
+            height: 125px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 4px solid #ffffff;
+
+            box-shadow:
+                0 0 10px #00d9ff,
+                0 0 25px #a900ff;
+
+            animation: profileGlow 3s infinite alternate;
+        }
+
+
+        @keyframes profileGlow {
+
+            from {
+                box-shadow:
+                    0 0 10px #00d9ff,
+                    0 0 20px #a900ff;
+            }
+
+            to {
+                box-shadow:
+                    0 0 25px #00d9ff,
+                    0 0 45px #ff00d4;
+            }
+
+        }
+
+
+        .verified {
+
+            position: absolute;
+
+            right: -3px;
+            bottom: 5px;
+
+            width: 32px;
+            height: 32px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #178cff;
+
+            border-radius: 50%;
+
+            color: white;
+
+            border: 3px solid #10132f;
+
+            box-shadow: 0 0 15px #00aaff;
+        }
+
+
+        /* =========================================
+           NAMA
+        ========================================= */
+
+        h1 {
+
+            font-size: 34px;
+
+            color: white;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+
+            text-shadow:
+                0 0 10px #00d9ff,
+                0 0 20px #a900ff;
+        }
+
+
+        .creator {
+
+            display: inline-block;
+
+            color: #f0a9ff;
+
+            font-size: 15px;
+
+            padding: 8px 18px;
+
+            border-radius: 30px;
+
+            background: rgba(160, 0, 255, .15);
+
+            border: 1px solid #a900ff;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================================
+           TENTANG SAYA
+        ========================================= */
+
+        .about-button {
+
+            width: 100%;
+
+            border: none;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #125bea,
+                    #8e24aa
+                );
+
+            padding: 13px;
+
+            border-radius: 30px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 15px rgba(0, 160, 255, .5);
+
+            transition: .3s;
+        }
+
+
+        .about-button:hover {
+
+            transform: scale(1.03);
+
+            box-shadow:
+                0 0 25px #00c8ff;
+        }
+
+
+        .about {
+
+            max-height: 0;
+
+            overflow: hidden;
+
+            opacity: 0;
+
+            color: #ddd;
+
+            line-height: 1.7;
+
+            margin-top: 10px;
+
+            padding: 0 15px;
+
+            background: rgba(0,0,0,.2);
+
+            border-radius: 15px;
+
+            transition:
+                max-height .5s ease,
+                opacity .5s ease,
+                padding .5s ease;
+        }
+
+
+        .about.active {
+
+            max-height: 200px;
+
+            opacity: 1;
+
+            padding: 15px;
+
+        }
+
+
+        /* =========================================
+           SOCIAL BUTTON
+        ========================================= */
+
+        .social {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            text-decoration: none;
+
+            color: white;
+
+            padding: 15px;
+
+            border-radius: 15px;
+
+            margin-top: 14px;
+
+            overflow: hidden;
+
+            transition: .3s;
+
+            border: 1px solid rgba(255,255,255,.2);
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,.3);
+        }
+
+
+        .social:hover {
+
+            transform:
+                translateY(-4px)
+                scale(1.02);
+
+            box-shadow:
+                0 0 25px rgba(0, 200, 255, .6);
+        }
+
+
+        .social i {
+
+            width: 45px;
+
+            font-size: 25px;
+
+            text-align: center;
+        }
+
+
+        .social span {
+
+            flex: 1;
+
+            text-align: left;
+
+            margin-left: 10px;
+        }
+
+
+        .social span strong {
+
+            display: block;
+
+            font-size: 16px;
+        }
+
+
+        .social span small {
+
+            display: block;
+
+            margin-top: 3px;
+
+            opacity: .7;
+
+            font-size: 12px;
+        }
+
+
+        .arrow {
+
+            font-size: 18px;
+
+            opacity: .8;
+        }
+
+
+        /* WARNA TOMBOL */
+
+        .tiktok {
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #050505,
+                    #222
+                );
+        }
+
+
+        .tiktok i {
+            color: #fff;
+            text-shadow:
+                2px 2px #ff0055,
+                -2px -2px #00f2ea;
+        }
+
+
+        .instagram {
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #833ab4,
+                    #fd1d1d,
+                    #fcb045
+                );
+        }
+
+
+        .instagram i {
+            color: white;
+        }
+
+
+        .socialbuzz {
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #5b13c7,
+                    #a500ff
+                );
+        }
+
+
+        .socialbuzz i {
+            color: #fff;
+        }
+
+
+        .youtube {
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #b00000,
+                    #ff1717
+                );
+        }
+
+
+        .youtube i {
+            color: white;
+        }
+
+
+        /* =========================================
+           HUBUNGI SAYA
+        ========================================= */
+
+        .contact-title {
+
+            margin-top: 25px;
+
+            color: white;
+
+            font-size: 17px;
+        }
+
+
+        .contact-buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            margin-top: 15px;
+        }
+
+
+        .contact {
+
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            text-decoration: none;
+
+            color: white;
+
+            background: rgba(255,255,255,.08);
+
+            border: 1px solid rgba(255,255,255,.2);
+
+            transition: .3s;
+        }
+
+
+        .contact:hover {
+
+            transform: translateY(-5px);
+
+            background: #168cff;
+
+            box-shadow:
+                0 0 20px #168cff;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+
+            margin-top: 25px;
+
+            padding-top: 18px;
+
+            border-top: 1px solid rgba(255,255,255,.15);
+
+            color: #aaa;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           PARTIKEL
+        ========================================= */
+
+        .bubble {
+
+            position: fixed;
+
+            width: 8px;
+            height: 8px;
+
+            background: #fff;
+
+            border-radius: 50%;
+
+            opacity: .7;
+
+            animation: bubbleMove 7s linear infinite;
+
+            pointer-events: none;
+        }
+
+
+        @keyframes bubbleMove {
+
+            0% {
+                transform:
+                    translateY(100vh)
+                    scale(.3);
+
+                opacity: 0;
+            }
+
+            20% {
+                opacity: .8;
+            }
+
+            100% {
+
+                transform:
+                    translateY(-100px)
+                    scale(1.3);
+
+                opacity: 0;
+            }
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE HP
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .cute {
+                opacity: .25;
+                font-size: 65px;
+            }
+
+            .cute-left {
+                left: -10px;
+            }
+
+            .cute-right {
+                right: -10px;
+            }
+
+            .cute-bottom-left,
+            .cute-bottom-right {
+                display: none;
+            }
+
+            .profile {
+                max-width: 400px;
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+        }
+
+
+        @media (max-width: 400px) {
+
+            .cute {
+                display: none;
+            }
+
+            .profile {
+                border-radius: 22px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         BACKGROUND BINTANG
+    ========================================== -->
+
+    <div class="stars">
+
+        <div class="star">✦</div>
+        <div class="star">★</div>
+        <div class="star">✧</div>
+        <div class="star">✦</div>
+        <div class="star">★</div>
+        <div class="star">✧</div>
+
+    </div>
+
+
+    <!-- =========================================
+         KARAKTER LUCU
+    ========================================== -->
+
+    <div class="cute cute-left">
+        🐱
+    </div>
+
+    <div class="cute cute-right">
+        🐲
+    </div>
+
+    <div class="cute cute-bottom-left">
+        🐰
+    </div>
+
+    <div class="cute cute-bottom-right">
+        🐼
+    </div>
+
+
+    <!-- PARTIKEL -->
+
+    <div class="bubble" style="left:10%; animation-delay:0s;"></div>
+    <div class="bubble" style="left:25%; animation-delay:2s;"></div>
+    <div class="bubble" style="left:40%; animation-delay:4s;"></div>
+    <div class="bubble" style="left:60%; animation-delay:1s;"></div>
+    <div class="bubble" style="left:75%; animation-delay:3s;"></div>
+    <div class="bubble" style="left:90%; animation-delay:5s;"></div>
+
+
+
+    <!-- =========================================
+         PROFIL
+    ========================================== -->
+
+    <div class="profile">
+
+
+        <!-- FOTO PROFIL -->
+
+        <div class="profile-img-box">
+
+            <img src="images (9).jpg"
+                 alt="Foto Profil">
+
+            <div class="verified">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+        </div>
+
+
+        <!-- NAMA -->
+
+        <h1>IKIKEY29</h1>
+
+        <p class="creator">
+            ✨ Digital Creator ✨
+        </p>
+
+
+        <!-- =====================================
+             TENTANG SAYA
+        ====================================== -->
+
+        <button
+            class="about-button"
+            onclick="toggleAbout()">
+
+            <i class="fa-solid fa-user"></i>
+
+            &nbsp; Tentang Saya
+
+        </button>
+
+
+        <div class="about" id="about">
+
+            <p>
+                Halo saya <b>ikikey</b> 👋
+                <br>
+
+                makakasi ya suda mampir
+                ke profil saya ❤️
+
+                <br><br>
+
+                🎮 Gaming • 🎥 Content Creator
+                <br>
+                ✨ Jangan lupa follow ya!
+            </p>
+
+        </div>
+
+
+
+        <!-- =====================================
+             TIKTOK
+        ====================================== -->
+
+        <a
+            href="https://www.tiktok.com/@ikikey29?_r=1&_t=ZS-98i2wJd5gbB"
+            target="_blank"
+            class="social tiktok">
+
+            <i class="fa-brands fa-tiktok"></i>
+
+            <span>
+                <strong>TikTok</strong>
+                <small>@ikikey29</small>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+
+        <!-- =====================================
+             INSTAGRAM
+        ====================================== -->
+
+        <a
+            href="https://www.instagram.com/ikikey29"
+            target="_blank"
+            class="social instagram">
+
+            <i class="fa-brands fa-instagram"></i>
+
+            <span>
+                <strong>Instagram</strong>
+                <small>@ikikey29</small>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+
+        <!-- =====================================
+             SOCIALBUZZ
+        ====================================== -->
+
+        <a
+            href="https://sociabuzz.com/ikikey29/tribe"
+            target="_blank"
+            class="social socialbuzz">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <span>
+                <strong>Donet & VIP</strong>
+                <small>SocialBuzz</small>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+
+        <!-- =====================================
+             YOUTUBE
+        ====================================== -->
+
+        <a
+            href="https://www.youtube.com/@Ikikey29"
+            target="_blank"
+            class="social youtube">
+
+            <i class="fa-brands fa-youtube"></i>
+
+            <span>
+                <strong>YouTube</strong>
+                <small>@Ikikey29</small>
+            </span>
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </a>
+
+
+
+        <!-- =====================================
+             HUBUNGI SAYA
+        ====================================== -->
+
+        <div class="contact-title">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            &nbsp; Hubungi Saya
+
+        </div>
+
+
+        <div class="contact-buttons">
+
+            <!-- GANTI EMAIL DI SINI -->
+
+            <a
+                href="https://tatudedi@gmail.com"
+                class="contact">
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </a>
+
+
+            <!-- GANTI NOMOR WHATSAPP -->
+
+            <a
+                href="https://wa.me/6282341641948"
+                target="_blank"
+                class="contact">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+            </a>
+
+
+            <!-- SHARE -->
+
+            <a
+                href="javascript:void(0)"
+                class="contact"
+                onclick="shareWebsite(); return false;">
+
+                <i class="fa-solid fa-share-nodes"></i>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <div class="footer">
+
+            © 2026 • Profil Saya
+
+            <br>
+
+            Terima kasih sudah mampir 💜
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* TENTANG SAYA */
+
+        function toggleAbout() {
+
+            const about =
+                document.getElementById("about");
+
+            about.classList.toggle("active");
+
+        }
+
+
+
+        /* SHARE WEBSITE */
+
+        function shareWebsite() {
+
+            if (navigator.share) {
+
+                navigator.share({
+
+                    title: "IKIKEY29 - Digital Creator",
+
+                    text:
+                    "Yuk kunjungi profil IKIKEY29!",
+
+                    url:
+                    window.location.href
+
+                });
+
+            } else {
+
+                navigator.clipboard.writeText(
+                    window.location.href
+                );
+
+                alert(
+                    "Link website berhasil disalin!"
+                );
+
+            }
+
+        }
+
+
+    </script>
+
+
+</body>
+</html>
